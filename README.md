@@ -12,6 +12,6 @@ Search covers recipe titles, ingredients, and directions. Tags are inferred from
 
 ## Publish
 
-In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/pages.yml` deploys the site after pushes to `main`.
+The workflow in `.github/workflows/pages.yml` enables GitHub Pages with **GitHub Actions** as the build and deployment source if Pages has not been configured yet, then deploys the site after pushes to `main`.
 
 The site uses GitHub Pages' supported Jekyll plugins, with no JavaScript framework or external runtime dependencies.
