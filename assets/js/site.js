@@ -41,6 +41,75 @@
   const recipeContent = document.querySelector("#recipe-content");
   const activeTags = new Set();
 
+  const illustrationTypes = [
+    { match: /cookie|madeleine/, type: "cookie", pieces: ["round", "round", "round", "round"] },
+    { match: /muffin/, type: "muffin", pieces: ["muffin", "muffin", "muffin"] },
+    { match: /balls?/, type: "truffle", pieces: ["round", "round", "round"] },
+    { match: /brownie|bars?/, type: "bar", pieces: ["square", "square", "square"] },
+    { match: /donut|churro|twist/, type: "donut", pieces: ["ring", "ring", "ring"] },
+    { match: /pancake|french-toast/, type: "stack", pieces: ["round", "round", "round"] },
+    { match: /fritter/, type: "fritter", pieces: ["round", "round", "round"] },
+    { match: /pie|tart|turnover|cheesecake|cake/, type: "pie", pieces: ["slice", "slice", "slice"] },
+    { match: /bread|focaccia|roll/, type: "bread", pieces: ["loaf"] },
+    { match: /pho|noodle/, type: "noodles", pieces: ["strip", "strip", "strip", "strip"] },
+    { match: /soup/, type: "soup", pieces: ["round", "round", "leaf"] },
+    { match: /frosting/, type: "bowl", pieces: ["round", "round", "round"] },
+    { match: /rice|gyudon|bulgogi/, type: "bowl", pieces: ["square", "round", "leaf"] },
+    { match: /spring-rolls?|lettuce-wraps?/, type: "wrap", pieces: ["wrap", "wrap", "wrap"] },
+    { match: /roast|one-pan/, type: "roast", pieces: ["drumstick", "wedge", "wedge"] },
+    { match: /wing|chicken|katsu|fried|popcorn/, type: "fried", pieces: ["drumstick", "drumstick", "drumstick"] },
+    { match: /shrimp|salmon|fish|scampi/, type: "seafood", pieces: ["fish"] },
+    { match: /tofu|yu-choy|veggie/, type: "greens", pieces: ["leaf", "leaf", "leaf", "leaf"] },
+    { match: /egg/, type: "skillet", pieces: ["round", "round", "round"] },
+    { match: /potato/, type: "potato", pieces: ["wedge", "wedge", "wedge"] },
+    { match: /ribs/, type: "ribs", pieces: ["square", "square", "square"] },
+    { match: /sweet-sour|meat|beef|oxtail|luncheon/, type: "bites", pieces: ["square", "square", "square"] },
+  ];
+
+  function illustrationPalette(slug) {
+    if (/matcha|yu-choy|veggie|tofu/.test(slug)) return "green";
+    if (/apple|pumpkin|carrot|peach/.test(slug)) return "fruit";
+    if (/chocolate|brownie|oreo|cocoa/.test(slug)) return "cocoa";
+    if (/blueberry|berry|red-velvet/.test(slug)) return "berry";
+    return "golden";
+  }
+
+  function createRecipeIllustration(card) {
+    const art = card.querySelector("[data-recipe-art]");
+    if (!art) return;
+
+    const slug = card.dataset.slug || "";
+    const title = card.querySelector("h3")?.textContent?.trim() || "recipe";
+    const illustration = illustrationTypes.find(({ match }) => match.test(slug)) || {
+      type: "bowl",
+      pieces: ["round", "round", "leaf"],
+    };
+
+    art.classList.add("food-art", `food-art--${illustration.type}`);
+    art.dataset.palette = illustrationPalette(slug);
+    art.setAttribute("role", "img");
+    art.setAttribute("aria-label", `Cartoon illustration of ${title}`);
+
+    const scene = document.createElement("span");
+    scene.className = "food-art__scene";
+    scene.setAttribute("aria-hidden", "true");
+    const dish = document.createElement("span");
+    dish.className = "food-art__dish";
+    const food = document.createElement("span");
+    food.className = "food-art__food";
+
+    for (const shape of illustration.pieces) {
+      const piece = document.createElement("span");
+      piece.className = `food-art__piece food-art__piece--${shape}`;
+      food.append(piece);
+    }
+
+    scene.append(dish, food);
+    art.append(scene);
+  }
+
+  cards.forEach(createRecipeIllustration);
+
   function normalize(value) {
     return value.toLocaleLowerCase().trim().replace(/\s+/g, " ");
   }

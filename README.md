@@ -10,8 +10,10 @@ This is a Jekyll-powered GitHub Pages site with a single-page recipe browser. Th
 
 Search covers recipe titles, ingredients, and directions. Tags are inferred from recipe text using the rules in `_includes/recipe-tags.html`; edit that file to add or change automatic tags. The Halloween tag is assigned to recipes that mention Halloween, candy corn, cake pops, ghosts, or witches.
 
+Recipe cards get a cartoon-style illustration automatically from each recipe's filename; no image files are needed.
+
 ## Publish
 
-The workflow in `.github/workflows/pages.yml` enables GitHub Pages with **GitHub Actions** as the build and deployment source if Pages has not been configured yet, then deploys the site after pushes to `main`.
+In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/pages.yml` deploys the site after pushes to `main`.
 
 The site uses GitHub Pages' supported Jekyll plugins, with no JavaScript framework or external runtime dependencies.

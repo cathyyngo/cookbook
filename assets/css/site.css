@@ -572,7 +572,7 @@ p {
 
 .recipe-card {
   display: flex;
-  min-height: 195px;
+  min-height: 315px;
   flex-direction: column;
   padding: 17px;
   border: 1px solid var(--line);
@@ -602,6 +602,390 @@ p {
 
 .recipe-card__arrow {
   color: var(--accent);
+}
+
+.food-art {
+  --food-main: #d98b59;
+  --food-light: #f0c98e;
+  --food-dark: #a85643;
+  --food-green: #879d7c;
+  display: grid;
+  height: 145px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: 10px 0 2px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.food-art[data-palette="green"] {
+  --food-main: #718b61;
+  --food-light: #afc18f;
+  --food-dark: #496149;
+}
+
+.food-art[data-palette="fruit"] {
+  --food-main: #df8b60;
+  --food-light: #f1c77f;
+  --food-dark: #a94f45;
+}
+
+.food-art[data-palette="cocoa"] {
+  --food-main: #845844;
+  --food-light: #c89563;
+  --food-dark: #4a3431;
+}
+
+.food-art[data-palette="berry"] {
+  --food-main: #a95768;
+  --food-light: #e6a8ad;
+  --food-dark: #71394f;
+}
+
+.food-art__scene {
+  position: relative;
+  display: block;
+  width: 190px;
+  height: 120px;
+}
+
+.food-art__scene::before,
+.food-art__scene::after {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  border-radius: 50%;
+  background: var(--food-light);
+  content: "";
+}
+
+.food-art__scene::before {
+  top: 5px;
+  right: 12px;
+  width: 25px;
+  height: 25px;
+  opacity: 0.8;
+}
+
+.food-art__scene::after {
+  bottom: 10px;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  box-shadow: 16px -6px 0 -2px var(--food-dark);
+}
+
+.food-art__dish {
+  position: absolute;
+  z-index: 1;
+  top: 27px;
+  left: 34px;
+  display: block;
+  width: 122px;
+  height: 76px;
+  border: 7px solid #fffaf5;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 72%, var(--food-light));
+  box-shadow: 0 6px 0 rgb(48 36 42 / 10%);
+}
+
+.food-art__food {
+  position: absolute;
+  z-index: 2;
+  top: 27px;
+  left: 34px;
+  display: block;
+  width: 122px;
+  height: 76px;
+}
+
+.food-art__piece {
+  position: absolute;
+  display: block;
+  background: var(--food-main);
+  box-shadow: inset -4px -4px 0 rgb(48 36 42 / 10%);
+}
+
+.food-art__piece:nth-child(1) {
+  top: 19px;
+  left: 17px;
+}
+
+.food-art__piece:nth-child(2) {
+  top: 12px;
+  left: 55px;
+  transform: rotate(12deg);
+}
+
+.food-art__piece:nth-child(3) {
+  top: 37px;
+  left: 43px;
+  transform: rotate(-10deg);
+}
+
+.food-art__piece:nth-child(4) {
+  top: 34px;
+  left: 77px;
+  transform: rotate(8deg);
+}
+
+.food-art__piece--round,
+.food-art__piece--fritter {
+  width: 31px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--food-main);
+}
+
+.food-art--cookie .food-art__piece--round {
+  box-shadow: inset -3px -3px 0 rgb(48 36 42 / 12%), 7px 4px 0 -12px var(--food-dark);
+}
+
+.food-art--cookie .food-art__piece--round::after {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--food-dark);
+  box-shadow: 9px 5px 0 var(--food-dark), 3px 12px 0 var(--food-dark);
+  content: "";
+}
+
+.food-art--truffle .food-art__piece--round {
+  width: 21px;
+  height: 21px;
+  background: var(--food-dark);
+}
+
+.food-art__piece--square {
+  width: 30px;
+  height: 25px;
+  border-radius: 4px;
+  background: var(--food-main);
+}
+
+.food-art__piece--slice {
+  width: 32px;
+  height: 29px;
+  border-radius: 4px 12px 5px 5px;
+  background: var(--food-light);
+  clip-path: polygon(0 100%, 20% 0, 100% 100%);
+}
+
+.food-art__piece--strip {
+  width: 43px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--food-light);
+  box-shadow: 2px 8px 0 var(--food-main), 6px 16px 0 var(--food-dark);
+  transform: rotate(-15deg);
+}
+
+.food-art__piece--leaf {
+  width: 29px;
+  height: 16px;
+  border-radius: 100% 0 100% 0;
+  background: var(--food-green);
+  transform: rotate(-25deg);
+}
+
+.food-art__piece--loaf {
+  top: 18px !important;
+  left: 28px !important;
+  width: 68px;
+  height: 43px;
+  border-radius: 50% 50% 12px 12px;
+  background: var(--food-main);
+}
+
+.food-art__piece--loaf::after {
+  position: absolute;
+  top: 9px;
+  left: 21px;
+  width: 4px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--food-light);
+  box-shadow: 13px 0 0 var(--food-light);
+  content: "";
+  transform: rotate(20deg);
+}
+
+.food-art__piece--muffin {
+  width: 30px;
+  height: 34px;
+  border-radius: 50% 50% 5px 5px;
+  background: var(--food-main);
+}
+
+.food-art__piece--muffin::after {
+  position: absolute;
+  right: -2px;
+  bottom: -5px;
+  left: -2px;
+  height: 18px;
+  background: var(--food-light);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+  content: "";
+}
+
+.food-art__piece--ring {
+  width: 31px;
+  height: 31px;
+  border: 8px solid var(--food-main);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+
+.food-art__piece--drumstick {
+  width: 27px;
+  height: 19px;
+  border-radius: 55% 45% 45% 55%;
+  background: var(--food-main);
+  transform: rotate(-25deg);
+}
+
+.food-art__piece--drumstick::after {
+  position: absolute;
+  right: -8px;
+  bottom: 2px;
+  width: 12px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--food-light);
+  content: "";
+}
+
+.food-art__piece--fish {
+  top: 25px !important;
+  left: 27px !important;
+  width: 66px;
+  height: 34px;
+  border-radius: 55% 45% 45% 55%;
+  background: var(--food-main);
+}
+
+.food-art__piece--fish::after {
+  position: absolute;
+  top: 4px;
+  right: -15px;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 18px solid var(--food-main);
+  content: "";
+}
+
+.food-art__piece--wrap {
+  width: 34px;
+  height: 23px;
+  border: 3px solid var(--food-light);
+  border-radius: 99px;
+  background: var(--food-main);
+  transform: rotate(-15deg);
+}
+
+.food-art__piece--wedge {
+  width: 32px;
+  height: 25px;
+  border-radius: 4px;
+  background: var(--food-light);
+  clip-path: polygon(0 100%, 28% 0, 100% 50%, 76% 100%);
+}
+
+.food-art--stack .food-art__piece--round {
+  height: 20px;
+  border: 2px solid var(--food-light);
+  background: var(--food-main);
+}
+
+.food-art--stack .food-art__piece:nth-child(2),
+.food-art--stack .food-art__piece:nth-child(3) {
+  top: 31px;
+}
+
+.food-art--pie .food-art__piece--slice {
+  background: var(--food-main);
+}
+
+.food-art--pie .food-art__piece--slice::after {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--food-dark);
+  box-shadow: -8px 7px 0 var(--food-dark);
+  content: "";
+}
+
+.food-art--fritter .food-art__piece--round {
+  background: var(--food-main);
+  box-shadow: inset 0 -5px 0 var(--food-light);
+}
+
+.food-art--bar .food-art__piece--square {
+  background: var(--food-main);
+  box-shadow: inset 0 5px 0 var(--food-light), inset -4px -4px 0 rgb(48 36 42 / 12%);
+}
+
+.food-art--soup .food-art__dish,
+.food-art--noodles .food-art__dish,
+.food-art--bowl .food-art__dish {
+  top: 37px;
+  height: 53px;
+  border: 0;
+  border-radius: 8px 8px 48px 48px;
+  background: var(--food-light);
+}
+
+.food-art--soup .food-art__food,
+.food-art--noodles .food-art__food,
+.food-art--bowl .food-art__food {
+  top: 26px;
+}
+
+.food-art--noodles .food-art__piece--strip {
+  width: 37px;
+  height: 5px;
+  box-shadow: 2px 7px 0 var(--food-light), 5px 14px 0 var(--food-main);
+}
+
+.food-art--greens .food-art__piece--leaf {
+  width: 34px;
+  height: 21px;
+  box-shadow: inset -3px -2px 0 rgb(48 36 42 / 12%);
+}
+
+.food-art--skillet .food-art__dish {
+  border: 7px solid var(--food-dark);
+  background: var(--food-light);
+}
+
+.food-art--skillet .food-art__dish::after {
+  position: absolute;
+  top: 27px;
+  right: -22px;
+  width: 23px;
+  height: 8px;
+  border-radius: 0 99px 99px 0;
+  background: var(--food-dark);
+  content: "";
+}
+
+.food-art--roast .food-art__dish {
+  background: color-mix(in srgb, var(--food-light) 70%, var(--food-green));
+}
+
+.food-art--ribs .food-art__piece--square {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--food-dark);
+  box-shadow: inset 0 -3px 0 var(--food-main), 10px 12px 0 -2px var(--food-light);
 }
 
 .recipe-card__open {
