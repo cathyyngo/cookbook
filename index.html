@@ -1,0 +1,88 @@
+---
+layout: default
+title: Recipes
+---
+{% assign recipes = site.pages | where_exp: "page", "page.path contains 'md/'" | sort: "title" %}
+
+<section class="hero" id="home">
+  <div class="hero__copy">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A LITTLE SPACE FOR GOOD FOOD</p>
+    <h1>Recipes are<br><em>taking shape.</em></h1>
+    <p class="hero__description">A growing collection of family favorites, weekend experiments, and things worth making again.</p>
+    <a class="text-link" href="#recipes">Browse the collection <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-art" aria-label="A little note from the recipe box">
+    <div class="hero-art__sun"></div>
+    <div class="hero-art__card">
+      <p>NOTES FROM<br>THE KITCHEN</p>
+      <span class="hero-art__number">NO. 01</span>
+      <span class="hero-art__flower" aria-hidden="true">✳</span>
+    </div>
+    <span class="hero-art__spark hero-art__spark--one" aria-hidden="true">✳</span>
+    <span class="hero-art__spark hero-art__spark--two" aria-hidden="true">·</span>
+  </div>
+</section>
+
+<section class="collection" id="recipes">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE COLLECTION</p>
+      <h2>Find something <em>delicious.</em></h2>
+    </div>
+    <p class="recipe-count"><span id="visible-count">{{ recipes.size }}</span> RECIPES</p>
+  </div>
+
+  <div class="search-panel">
+    <label class="search-box">
+      <span class="search-box__icon" aria-hidden="true">⌕</span>
+      <span class="visually-hidden">Search recipes and ingredients</span>
+      <input id="recipe-search" type="search" placeholder="Search recipes or ingredients..." autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="filter-heading">
+      <span>EXPLORE BY TAG</span>
+      <button id="clear-filters" class="clear-filters" type="button" hidden>Clear filters</button>
+    </div>
+    <div class="tag-filters" id="tag-filters" aria-label="Filter recipes by tag"></div>
+  </div>
+
+  <div class="recipe-grid" id="recipe-grid">
+    {% for recipe in recipes %}
+      {% assign fallback_title = recipe.name | remove: ".md" | replace: "-", " " | capitalize %}
+      {% assign recipe_title = recipe.title | default: fallback_title %}
+      {% assign slug = recipe.name | remove: ".md" %}
+      {% capture searchable_text %}{{ recipe_title }} {{ recipe.content | markdownify | strip_html }}{% endcapture %}
+      {% capture tag_output %}{% include recipe-tags.html text=searchable_text %}{% endcapture %}
+      {% assign tags = tag_output | split: "|" | uniq | compact %}
+      <article class="recipe-card" data-recipe-card data-slug="{{ slug | escape }}" data-search="{{ searchable_text | downcase | escape }} {{ tags | join: ' ' | downcase | escape }}" data-tags="{{ tags | join: '|' | escape }}">
+        <div class="recipe-card__topline">
+          <span class="recipe-card__type">FROM THE RECIPE BOX</span>
+          <span class="recipe-card__arrow" aria-hidden="true">↗</span>
+        </div>
+        <button class="recipe-card__open" type="button" data-open-recipe="{{ slug | escape }}">
+          <h3>{{ recipe_title | escape }}</h3>
+          <span class="recipe-card__prompt">Open recipe <span aria-hidden="true">→</span></span>
+        </button>
+        <div class="recipe-card__tags" aria-label="Recipe tags">
+          {% for tag in tags limit: 3 %}
+            <span class="tag tag--small">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </article>
+      <template id="recipe-content-{{ slug | escape }}">{{ recipe.content | markdownify }}</template>
+    {% endfor %}
+  </div>
+  <p class="empty-state" id="empty-state" hidden>No recipes match that search. Try another ingredient or clear the filters.</p>
+</section>
+
+<section class="recipe-view" id="recipe-view" hidden>
+  <button class="back-link" id="back-to-recipes" type="button"><span aria-hidden="true">←</span> Back to recipes</button>
+  <article class="prose" id="recipe-content"></article>
+</section>
+
+<section class="about" id="about">
+  <span class="about__flower" aria-hidden="true">✿</span>
+  <p class="eyebrow">A NOTE FROM CATHY</p>
+  <h2>A little room for<br><em>the good stuff.</em></h2>
+  <p>Recipes gathered, tested, and saved for the next time someone asks, “How did you make that?”</p>
+</section>

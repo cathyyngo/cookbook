@@ -1,0 +1,21 @@
+{%- assign text = include.text | downcase -%}
+{%- if text contains "chicken" -%}Chicken|{%- endif -%}
+{%- if text contains "beef" -%}Beef|{%- endif -%}
+{%- if text contains "pork" -%}Pork|{%- endif -%}
+{%- if text contains "shrimp" or text contains "salmon" or text contains "fish" -%}Seafood|{%- endif -%}
+{%- if text contains "tofu" -%}Tofu|{%- endif -%}
+{%- if text contains "cookie" -%}Cookies|{%- endif -%}
+{%- if text contains "brownie" -%}Brownies|{%- endif -%}
+{%- if text contains "cake" -%}Cake|{%- endif -%}
+{%- if text contains "muffin" -%}Muffins|{%- endif -%}
+{%- if text contains "pancake" -%}Pancakes|{%- endif -%}
+{%- if text contains "soup" -%}Soup|{%- endif -%}
+{%- if text contains "bread" or text contains "focaccia" -%}Bread|{%- endif -%}
+{%- if text contains "chocolate" -%}Chocolate|{%- endif -%}
+{%- if text contains "rice" -%}Rice|{%- endif -%}
+{%- if text contains "noodle" -%}Noodles|{%- endif -%}
+{%- if text contains "pumpkin" -%}Pumpkin|Fall|{%- endif -%}
+{%- if text contains "apple" -%}Apple|Fall|{%- endif -%}
+{%- if text contains "french toast" or text contains "pancake" -%}Breakfast|{%- endif -%}
+{%- if text contains "cookie" or text contains "brownie" or text contains "cake" or text contains "muffin" or text contains "tart" or text contains "pie" or text contains "donut" or text contains "fritter" or text contains "churro" -%}Dessert|{%- endif -%}
+{%- if text contains "halloween" or text contains "candy corn" or text contains "cake pops" or text contains "ghost" or text contains "witch" -%}Halloween|{%- endif -%}

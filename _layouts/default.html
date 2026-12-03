@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.description | escape }}">
+    <title>{{ page.title | default: site.title | escape }}</title>
+    {% if page.path contains "md/" %}
+      {% assign root_path = "../" %}
+    {% else %}
+      {% assign root_path = "./" %}
+    {% endif %}
+    <link rel="stylesheet" href="{{ root_path }}assets/css/site.css">
+    <script>
+      const savedTheme = localStorage.getItem("recipe-theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    </script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <aside class="sidebar">
+        <a class="brand" href="{{ root_path }}index.html" aria-label="Cathy Ngo's recipes home">
+          <span class="brand__mark" aria-hidden="true">c.</span>
+          <span class="brand__name">Cathy Ngo<small>RECIPES</small></span>
+        </a>
+
+        <p class="sidebar__label">MENU</p>
+        <nav class="sidebar__nav" aria-label="Main navigation">
+          <a class="sidebar__link" href="{{ root_path }}index.html#home"><span aria-hidden="true">⌂</span> Home</a>
+          <a class="sidebar__link" href="{{ root_path }}index.html#recipes"><span aria-hidden="true">✳</span> Recipes</a>
+          <a class="sidebar__link" href="{{ root_path }}index.html#about"><span aria-hidden="true">◌</span> About</a>
+        </nav>
+
+        <div class="sidebar__note">
+          <span class="sidebar__flower" aria-hidden="true">✳</span>
+          <p>Good things take their own time.</p>
+        </div>
+
+        <p class="sidebar__footer">MADE WITH CARE</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <p class="breadcrumbs">MY SPACE <span>/</span> THE RECIPE BOX</p>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle__label">Dark mode</span>
+          </button>
+        </header>
+
+        <div class="page-content">
+          {{ content }}
+        </div>
+
+        <footer class="site-footer">
+          <span>Made with care, and a little curiosity.</span>
+          <span>© CATHY NGO</span>
+        </footer>
+      </main>
+    </div>
+    <script src="{{ root_path }}assets/js/site.js" defer></script>
+  </body>
+</html>

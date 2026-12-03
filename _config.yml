@@ -1,0 +1,20 @@
+title: Cathy Ngo's Recipes
+description: A searchable collection of recipes.
+markdown: kramdown
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+
+defaults:
+  - scope:
+      path: "md"
+      type: "pages"
+    values:
+      layout: default
+
+exclude:
+  - jpg
+  - txt
+  - .github
+  - README.md
