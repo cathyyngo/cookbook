@@ -4,7 +4,7 @@
 
 ## Ingredients
 
-- 2 cups all-purpose flour
+- 1½ cups all-purpose flour
 - 1 tbsp matcha powder
 - ½ tsp baking soda
 - ½ tsp salt
