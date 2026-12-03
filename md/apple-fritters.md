@@ -10,19 +10,18 @@
 - 2 tsp baking powder
 - 4 tsp sait
 - ½ tsp cinnamon
-- egg
-- bog
-- head gat
-- tsp vanilla extract
-- 2 tbsp melted butterllingy gat
-- large apple, peeled and diced vegetable oil for frying.
-- confectioner sugar. Es of 1920
+- 1 egg
+- 1 tsp vanilla extract
+- 2 tbsp melted butter
+- 1 large apple, peeled and diced 
+- vegetable oil for frying
+- confectioner sugar
 
 ## Directions
 
-1. Fill a heavy duty pot half way with oil & bring it to temperature over medium / medium high heat b02 on
-2. in large bowl, mix together flour, sugar, baking powder, salt and cinnamon, set aside smos no
-3. in seperate bowl, mix milk, butter, egg + vanilla, pour into the bowl with dry ingredients
-4. 30 to gad.
-5. Add the apples to your batter & mix with spatula. 5 scoop the batter (size of tablespoon) + drop into hot oil. cook about 5-6 at a time, avoid overcrowding
-6. cook till golden brown (4-5 mins). Drain on paper towel, place on plate & sprinkle confectioner sugar ontop
+1. Fill a heavy duty pot half way with oil & bring it to temperature over medium / medium high heat
+2. In large bowl, mix together flour, sugar, baking powder, salt and cinnamon, set aside
+3. In seperate bowl, mix milk, butter, egg + vanilla, pour into the bowl with dry ingredients
+4. Add the apples to your batter & mix with spatula
+5. Scoop the batter (size of tablespoon) + drop into hot oil. Cook about 5-6 at a time, avoid overcrowding
+6. Cook till golden brown (4-5 mins). Drain on paper towel, place on plate & sprinkle confectioner sugar on top
