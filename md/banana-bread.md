@@ -14,7 +14,7 @@
 - 2 pinches salt
 - Walnuts or cinnamon (optional)
 
-##Directions
+## Directions
 
 1. Preheat oven to 350°C and grease a small loaf pan
 2. Mash the ripe bananas with the lemon juice, then stir in the egg, sugar, vanilla, melted unsalted butter and milk until smooth
