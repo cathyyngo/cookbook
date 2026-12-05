@@ -6,7 +6,7 @@
 - ½ green bell pepper
 - ½ red bell pepper.
 - 2 stalk scallions (only the white part)
-- I pineapple ring
+- 1 can pineapple ring
 
 ### Marinate
 

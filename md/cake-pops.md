@@ -4,9 +4,8 @@
 
 - Chocolate melts
 - Cake pop sticks
-- Betty Crocker whipped cream cheese
-- Duncan Hines confetti cake mix
-- Icing
+- Betty Crocker whipped cream cheese icing, ⅓ of container
+- Duncan Hines confetti cake mix, bake as per package
 
 ## Directions
 

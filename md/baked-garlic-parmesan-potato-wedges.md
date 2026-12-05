@@ -19,5 +19,3 @@
 5. Place the wedges in a single layer on the baking sheet, skin side down.
 6. Bake for 25-35 minutes until tender.
 7. Sprinkle with fresh chopped parsley.
-
-Serves 4-6.

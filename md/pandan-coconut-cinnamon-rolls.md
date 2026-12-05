@@ -17,7 +17,8 @@
 - 2 large eggs
 - ⅓ cup melted unsalted butter
 - 1 packet (2 ¼ tsp) instant yeast
-- 4 cups all-purpose flour 1 tsp sea salt
+- 4 cups all-purpose flour 
+- 1 tsp sea salt
 
 ### Filling
 

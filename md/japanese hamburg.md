@@ -1,4 +1,4 @@
-# Menchi-Katsu (Deep-Fried Ground Meat)
+# Japanese Hamburg
 
 ## Ingredients
 

@@ -6,12 +6,12 @@
 
 - 140g butter
 - ½ egg
-- 60g/70g icing sugar/sugar
+- 60g/70g icing/sugar
 - 200g all-purpose flour
 
 ### Egg Filling
 
-- 140g/100g sugar
+- 140g sugar/100g sugar
 - 300 mL water
 - 4 eggs
 - 80 mL evaporated milk

@@ -7,7 +7,7 @@
 - 2 tbsp paprika
 - 1 tsp salt
 - ¼ cup olive oil
-- Lemon juice, to taste
+- Squeeze of lemon
 - Cornstarch
 - Cooking oil
 - 5 tbsp butter
